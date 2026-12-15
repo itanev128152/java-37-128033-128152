@@ -19,7 +19,7 @@ public class DeviceForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        pnlFields = new javax.swing.JPanel();
         lblClient = new javax.swing.JLabel();
         txtClient = new javax.swing.JTextField();
         lblName = new javax.swing.JLabel();
@@ -32,59 +32,59 @@ public class DeviceForm extends javax.swing.JFrame {
         txtStatus = new javax.swing.JTextField();
         lblPice = new javax.swing.JLabel();
         txtPrice = new javax.swing.JTextField();
-        jPanel2 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        pnlButtons = new javax.swing.JPanel();
+        btnSave = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setMinimumSize(new java.awt.Dimension(100, 25));
-        jPanel1.setLayout(new java.awt.GridLayout(0, 2, 0, 10));
+        pnlFields.setMinimumSize(new java.awt.Dimension(100, 25));
+        pnlFields.setLayout(new java.awt.GridLayout(0, 2, 0, 10));
 
         lblClient.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblClient.setText("Клиент");
-        jPanel1.add(lblClient);
+        pnlFields.add(lblClient);
 
         txtClient.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtClient.setToolTipText("");
-        jPanel1.add(txtClient);
+        pnlFields.add(txtClient);
 
         lblName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblName.setText("Продукт");
-        jPanel1.add(lblName);
+        pnlFields.add(lblName);
 
         txtName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jPanel1.add(txtName);
+        pnlFields.add(txtName);
 
         lblSerial.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblSerial.setText("Сериен №");
-        jPanel1.add(lblSerial);
+        pnlFields.add(lblSerial);
 
         txtSerial.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jPanel1.add(txtSerial);
+        pnlFields.add(txtSerial);
 
         lblProblem.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblProblem.setText("Проблем");
-        jPanel1.add(lblProblem);
+        pnlFields.add(lblProblem);
 
         txtProblem.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jPanel1.add(txtProblem);
+        pnlFields.add(txtProblem);
 
         lblStatus.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblStatus.setText("Статус");
-        jPanel1.add(lblStatus);
+        pnlFields.add(lblStatus);
 
         txtStatus.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jPanel1.add(txtStatus);
+        pnlFields.add(txtStatus);
 
         lblPice.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblPice.setText("Цена");
-        jPanel1.add(lblPice);
+        pnlFields.add(lblPice);
 
         txtPrice.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jPanel1.add(txtPrice);
+        pnlFields.add(txtPrice);
 
-        jButton1.setText("Запази");
-        jPanel2.add(jButton1);
+        btnSave.setText("Запази");
+        pnlButtons.add(btnSave);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -93,9 +93,9 @@ public class DeviceForm extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 410, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlFields, javax.swing.GroupLayout.PREFERRED_SIZE, 410, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlButtons, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
                 .addContainerGap(14, Short.MAX_VALUE))
         );
@@ -103,9 +103,9 @@ public class DeviceForm extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 267, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnlFields, javax.swing.GroupLayout.PREFERRED_SIZE, 267, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnlButtons, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -121,15 +121,15 @@ public class DeviceForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
+    private javax.swing.JButton btnSave;
     private javax.swing.JLabel lblClient;
     private javax.swing.JLabel lblName;
     private javax.swing.JLabel lblPice;
     private javax.swing.JLabel lblProblem;
     private javax.swing.JLabel lblSerial;
     private javax.swing.JLabel lblStatus;
+    private javax.swing.JPanel pnlButtons;
+    private javax.swing.JPanel pnlFields;
     private javax.swing.JTextField txtClient;
     private javax.swing.JTextField txtName;
     private javax.swing.JTextField txtPrice;
