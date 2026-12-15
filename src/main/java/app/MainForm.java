@@ -19,21 +19,67 @@ public class MainForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlSearch = new javax.swing.JPanel();
+        lblSearch = new javax.swing.JLabel();
+        txtSearch = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
+        scrPnlDevices = new javax.swing.JScrollPane();
+        tblDevices = new javax.swing.JTable();
+        pnlButtons = new javax.swing.JPanel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        pnlSearch.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 10, 10));
+
+        lblSearch.setText("Търсене");
+        pnlSearch.add(lblSearch);
+
+        txtSearch.setPreferredSize(new java.awt.Dimension(200, 22));
+        pnlSearch.add(txtSearch);
+
+        btnSearch.setText("Търси");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
+        pnlSearch.add(btnSearch);
+
+        getContentPane().add(pnlSearch, java.awt.BorderLayout.PAGE_START);
+
+        tblDevices.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        scrPnlDevices.setViewportView(tblDevices);
+
+        getContentPane().add(scrPnlDevices, java.awt.BorderLayout.CENTER);
+
+        pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 10));
+
+        jButton1.setText("Добави");
+        pnlButtons.add(jButton1);
+
+        jButton2.setText("Редактирай");
+        pnlButtons.add(jButton2);
+
+        jButton3.setText("Изтрий");
+        pnlButtons.add(jButton3);
+
+        getContentPane().add(pnlButtons, java.awt.BorderLayout.PAGE_END);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSearchActionPerformed
 
     /**
      * @param args the command line arguments
@@ -44,5 +90,15 @@ public class MainForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JLabel lblSearch;
+    private javax.swing.JPanel pnlButtons;
+    private javax.swing.JPanel pnlSearch;
+    private javax.swing.JScrollPane scrPnlDevices;
+    private javax.swing.JTable tblDevices;
+    private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
 }
