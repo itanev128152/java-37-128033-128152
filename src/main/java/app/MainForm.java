@@ -1,13 +1,58 @@
 package app;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import java.util.List;
+import java.util.ArrayList;
+import javax.swing.*;
+import javax.swing.table.*;
+import java.sql.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class MainForm extends javax.swing.JFrame {
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainForm.class.getName());
+    
+    private final Connect db;
+    private final DeviceRepository repo;
+    private List<Device> devices = new ArrayList<>();
+    private String[] COLUMNS = {"ID", "Клиент", "Устойство", "Сериен номер", "Проблем", "Статус", "Цена"};
+    
+    private DefaultTableModel tableModel = new DefaultTableModel(COLUMNS, 0)
+    {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
 
-    public MainForm() {
+    public MainForm(Connect db) {
+        this.db = db;
+        repo = new DeviceRepository(db);
+        
         initComponents();
+        setLocationRelativeTo(null);
+        
+        tblDevices.setModel(tableModel);
+        tblDevices.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        
+        loadFromDb();
+    }
+
+    private void loadFromDb() {
+        try {
+            devices = repo.getAll();
+            show(devices);
+        } catch(SQLException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Грешка в базата", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private void show(List<Device> items) {
+        tableModel.setRowCount(0);
+        
+        for(Device item : items) {
+            tableModel.addRow(item.getProperties());
+        }
     }
 
     /**
@@ -31,6 +76,7 @@ public class MainForm extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(800, 500));
 
         pnlSearch.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 10, 10));
 
@@ -86,7 +132,27 @@ public class MainForm extends javax.swing.JFrame {
      */
     public static void main(String args[]) {
         FlatDarkLaf.setup();
-        java.awt.EventQueue.invokeLater(() -> new MainForm().setVisible(true));
+
+        java.awt.EventQueue.invokeLater(() -> {
+            Path file = Path.of("chinook.db");
+
+            if (!Files.exists(file)) {
+                JOptionPane.showMessageDialog(null, "Няма файл с база:\n" + file.toAbsolutePath(), "Грешка при стартиране", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            Connect db;
+
+            try {
+                db = new Connect();
+            } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(null, "Няма връзка с базата.\n" + ex.getMessage(), "Грешка при стартиране", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            Runtime.getRuntime().addShutdownHook(new Thread(() -> db.close()));
+            new MainForm(db).setVisible(true);
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

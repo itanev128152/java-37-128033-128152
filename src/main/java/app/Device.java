@@ -45,10 +45,10 @@ public class Device {
 
     @Override
     public String toString() {
-        return name + " " + price;
+        return name + " (" + serial + ")";
     }
     
-    
-    
-    
+    public Object[] getProperties() {
+        return new Object[] {id, customer, name, serial, problem, status, price};
+    }
 }
