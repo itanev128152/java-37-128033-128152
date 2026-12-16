@@ -39,8 +39,10 @@ public class MainForm extends javax.swing.JFrame {
     }
 
     public void loadFromDb() {
+        String searchQuery = txtSearch.getText().trim();
+        
         try {
-            devices = repo.getAll();
+            devices = searchQuery.isEmpty() ? repo.getAll() : repo.search(searchQuery);
             show(devices);
         } catch(SQLException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Грешка в базата", JOptionPane.ERROR_MESSAGE);
@@ -127,7 +129,7 @@ public class MainForm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
-        // TODO add your handling code here:
+        loadFromDb();
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
@@ -169,6 +171,7 @@ public class MainForm extends javax.swing.JFrame {
         
         try {
             repo.delete(device);
+            
             loadFromDb();
         } catch(SQLException ex) {
             JOptionPane.showMessageDialog(this, "Неуспешна заявка\n" + ex.getMessage(), "Грешка", JOptionPane.ERROR_MESSAGE);
