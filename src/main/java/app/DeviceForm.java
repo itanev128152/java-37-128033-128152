@@ -63,7 +63,7 @@ public class DeviceForm extends javax.swing.JFrame {
         pnlButtons = new javax.swing.JPanel();
         btnSave = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         pnlFields.setMinimumSize(new java.awt.Dimension(100, 25));
         pnlFields.setLayout(new java.awt.GridLayout(0, 2, 0, 10));
