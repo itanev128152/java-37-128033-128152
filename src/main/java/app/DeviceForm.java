@@ -3,6 +3,7 @@ package app;
 import com.formdev.flatlaf.FlatDarkLaf;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
+import java.awt.Color;
 
 public class DeviceForm extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DeviceForm.class.getName());
@@ -10,7 +11,8 @@ public class DeviceForm extends javax.swing.JFrame {
     private final DeviceRepository repo;
     private final MainForm owner;
     private Device device;
-    private boolean isEdit = false; 
+    private boolean isEdit = false;
+    private Color normalBg;
 
     public DeviceForm(Connect db, MainForm owner, Device device) {
         repo = new DeviceRepository(db);
@@ -21,6 +23,8 @@ public class DeviceForm extends javax.swing.JFrame {
         
         initComponents();
         setLocationRelativeTo(owner);
+        
+        normalBg = txtClient.getBackground();
         
         if (!isEdit) {
             setTitle("Добавяне на устройство");
@@ -140,29 +144,39 @@ public class DeviceForm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
-        String customer = txtClient.getText().trim();
+        txtClient.setBackground(normalBg);
+        txtName.setBackground(normalBg);
+        txtSerial.setBackground(normalBg);
+        txtStatus.setBackground(normalBg);
+        txtPrice.setBackground(normalBg);
+        
+        String client = txtClient.getText().trim();
         String name = txtName.getText().trim();
         String serial = txtSerial.getText().trim();
         String status = txtStatus.getText().trim();
         String problem = txtProblem.getText().trim();
 
-        if (customer.isEmpty()) {
+        if (client.isEmpty()) {
+            txtClient.setBackground(Color.RED);
             JOptionPane.showMessageDialog(this, "Клиент е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
         if (name.isEmpty()) {
+            txtName.setBackground(Color.RED);
             JOptionPane.showMessageDialog(this, "Продукт е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
-        if (status.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Статус е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
+        if (serial.isEmpty()) {
+            txtSerial.setBackground(Color.RED);
+            JOptionPane.showMessageDialog(this, "Сериен номер е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
-        if (serial.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Сериен номер е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
+        if (status.isEmpty()) {
+            txtStatus.setBackground(Color.RED);
+            JOptionPane.showMessageDialog(this, "Статус е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -171,20 +185,22 @@ public class DeviceForm extends javax.swing.JFrame {
         try {
             price = Double.parseDouble(txtPrice.getText().trim());
         } catch (NumberFormatException ex) {
+            txtPrice.setBackground(Color.RED);
             JOptionPane.showMessageDialog(this, "Цената трябва да е число.", "Грешна цена", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
         if (price < 0) {
+            txtPrice.setBackground(Color.RED);
             JOptionPane.showMessageDialog(this, "Цената трябва да е валидно число.", "Грешна цена", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         try {
             if(!isEdit) {
-                repo.insert(new Device(customer, name, serial, problem, status, price));
+                repo.insert(new Device(client, name, serial, problem, status, price));
             } else {
-                repo.update(new Device(device.getId(), customer, name, serial, problem, status, price));
+                repo.update(new Device(device.getId(), client, name, serial, problem, status, price));
             }
             
             owner.loadFromDb();
@@ -193,6 +209,7 @@ public class DeviceForm extends javax.swing.JFrame {
             String message = ex.getMessage();
             
             if(message.contains("UNIQUE")) {
+                txtSerial.setBackground(Color.RED);
                 JOptionPane.showMessageDialog(this, "Вече има устройство с този сериен номер.", "Грешка", JOptionPane.WARNING_MESSAGE);
             } else {
                 JOptionPane.showMessageDialog(this, "Неуспешна заявка\n" + message, "Грешка", JOptionPane.ERROR_MESSAGE);
