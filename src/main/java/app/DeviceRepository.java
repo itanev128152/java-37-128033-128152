@@ -16,7 +16,7 @@ public class DeviceRepository {
     
     public List<Device> getAll() throws SQLException{
         String sql = """
-            SELECT * FROM Devices ORDER BY name, price
+            SELECT * FROM Devices ORDER BY id
         """;
         
         List<Device> devices = new ArrayList<>();
