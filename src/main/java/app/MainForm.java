@@ -8,6 +8,8 @@ import javax.swing.table.*;
 import java.sql.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class MainForm extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainForm.class.getName());
@@ -41,6 +43,7 @@ public class MainForm extends javax.swing.JFrame {
         tblDevices.setModel(tableModel);
         tblDevices.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         
+        startClock();
         loadFromDb();
     }
 
@@ -70,6 +73,31 @@ public class MainForm extends javax.swing.JFrame {
 
         return new ImageIcon(url);
     }
+    
+    private void startClock() {
+        SwingWorker<Void, String> worker = new SwingWorker<Void, String>() {
+            
+            @Override
+            protected Void doInBackground() throws InterruptedException {
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy | HH:mm:ss");
+                LocalDateTime now;
+                while(!isCancelled()) {
+                    now = LocalDateTime.now();
+                    publish(now.format(formatter));
+                    Thread.sleep(1000);
+                }
+                return null;
+            }
+            
+            @Override
+            protected void process(List<String> chunks) {
+                lblClock.setText(chunks.getLast());
+            }
+            
+        };
+        
+        worker.execute();
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -87,6 +115,7 @@ public class MainForm extends javax.swing.JFrame {
         scrPnlDevices = new javax.swing.JScrollPane();
         tblDevices = new javax.swing.JTable();
         pnlButtons = new javax.swing.JPanel();
+        lblClock = new javax.swing.JLabel();
         btnAdd = new javax.swing.JButton();
         btnEdit = new javax.swing.JButton();
         btnRemove = new javax.swing.JButton();
@@ -126,6 +155,9 @@ public class MainForm extends javax.swing.JFrame {
         getContentPane().add(scrPnlDevices, java.awt.BorderLayout.CENTER);
 
         pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 10));
+
+        lblClock.setText("00.00.0000 | 00:00:00");
+        pnlButtons.add(lblClock);
 
         btnAdd.setText("Добави");
         btnAdd.setMargin(new java.awt.Insets(2, 8, 3, 14));
@@ -230,6 +262,7 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JButton btnEdit;
     private javax.swing.JButton btnRemove;
     private javax.swing.JButton btnSearch;
+    private javax.swing.JLabel lblClock;
     private javax.swing.JLabel lblSearch;
     private javax.swing.JPanel pnlButtons;
     private javax.swing.JPanel pnlSearch;
