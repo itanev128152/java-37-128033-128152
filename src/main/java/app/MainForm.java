@@ -32,6 +32,12 @@ public class MainForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         
+        setIconImage(icon("logo.png").getImage());
+        btnSearch.setIcon(icon("search.png"));
+        btnAdd.setIcon(icon("add.png"));
+        btnEdit.setIcon(icon("edit.png"));
+        btnRemove.setIcon(icon("delete.png"));
+        
         tblDevices.setModel(tableModel);
         tblDevices.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         
@@ -55,6 +61,14 @@ public class MainForm extends javax.swing.JFrame {
         for(Device item : items) {
             tableModel.addRow(item.getProperties());
         }
+    }
+    
+    public ImageIcon icon(String fileName) {
+        java.net.URL url = getClass().getResource("/images/" + fileName);
+
+        if (url == null) return null;
+
+        return new ImageIcon(url);
     }
 
     /**
@@ -90,6 +104,7 @@ public class MainForm extends javax.swing.JFrame {
         pnlSearch.add(txtSearch);
 
         btnSearch.setText("Търси");
+        btnSearch.setMargin(new java.awt.Insets(2, 8, 3, 14));
         btnSearch.addActionListener(this::btnSearchActionPerformed);
         pnlSearch.add(btnSearch);
 
@@ -113,14 +128,17 @@ public class MainForm extends javax.swing.JFrame {
         pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 10));
 
         btnAdd.setText("Добави");
+        btnAdd.setMargin(new java.awt.Insets(2, 8, 3, 14));
         btnAdd.addActionListener(this::btnAddActionPerformed);
         pnlButtons.add(btnAdd);
 
         btnEdit.setText("Редактирай");
+        btnEdit.setMargin(new java.awt.Insets(2, 8, 3, 14));
         btnEdit.addActionListener(this::btnEditActionPerformed);
         pnlButtons.add(btnEdit);
 
         btnRemove.setText("Изтрий");
+        btnRemove.setMargin(new java.awt.Insets(2, 8, 3, 14));
         btnRemove.addActionListener(this::btnRemoveActionPerformed);
         pnlButtons.add(btnRemove);
 
