@@ -30,16 +30,23 @@ public class DeviceRepository {
         return devices;
     }
     
-//    probably works
-    public List<Device> searchByX(String x) throws SQLException{
+    public List<Device> search(String text) throws SQLException{
         String sql = """
-                     SELECT * FROM Devices WHERE X = ? ORDER BY name
-        """;
+                     SELECT id, customer, name, serial, problem, status, price
+                     FROM Devices
+                     WHERE customer LIKE ? OR name LIKE ? OR serial LIKE ?
+                     ORDER BY id
+                     """;
+        String p = "%" + text.trim() + "%";
         List<Device> devices = new ArrayList<>();
-        try(PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, x);
+        
+        try(PreparedStatement stmt = conn.prepareStatement(sql)){
+            stmt.setString(1, p);
+            stmt.setString(2, p);
+            stmt.setString(3, p);
             
-            try(ResultSet rs = stmt.executeQuery()) {
+            ResultSet rs = stmt.executeQuery();
+            while(rs.next()) {
                 devices.add(readDevice(rs));
             }
         }
