@@ -15,7 +15,7 @@ public class MainForm extends javax.swing.JFrame {
     private final Connect db;
     private final DeviceRepository repo;
     private List<Device> devices = new ArrayList<>();
-    private String[] COLUMNS = {"ID", "Клиент", "Устойство", "Сериен номер", "Проблем", "Статус", "Цена"};
+    private String[] COLUMNS = {"ID", "Клиент", "Устройство", "Сериен номер", "Проблем", "Статус", "Цена"};
     
     private DefaultTableModel tableModel = new DefaultTableModel(COLUMNS, 0)
     {
@@ -78,6 +78,7 @@ public class MainForm extends javax.swing.JFrame {
         btnRemove = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Сервиз за електроника");
         setPreferredSize(new java.awt.Dimension(800, 500));
 
         pnlSearch.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 10, 10));
@@ -140,7 +141,7 @@ public class MainForm extends javax.swing.JFrame {
         int row = tblDevices.getSelectedRow();
         
         if(row < 0) {
-            JOptionPane.showMessageDialog(this, "Маркирайте устройство.", "Грешна", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Маркирайте устройство.", "Грешка", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
