@@ -118,6 +118,7 @@ public class MainForm extends javax.swing.JFrame {
         pnlButtons.add(btnEdit);
 
         btnRemove.setText("Изтрий");
+        btnRemove.addActionListener(this::btnRemoveActionPerformed);
         pnlButtons.add(btnRemove);
 
         getContentPane().add(pnlButtons, java.awt.BorderLayout.PAGE_END);
@@ -145,6 +146,34 @@ public class MainForm extends javax.swing.JFrame {
         
         new DeviceForm(db, this, device).setVisible(true);
     }//GEN-LAST:event_btnEditActionPerformed
+
+    private void btnRemoveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveActionPerformed
+        int row = tblDevices.getSelectedRow();
+        
+        if(row < 0) {
+            JOptionPane.showMessageDialog(this, "Маркирайте устройство.", "Грешна", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        Device device = devices.get(row);
+        
+        int shouldRemove = JOptionPane.showConfirmDialog(
+            this, 
+            "Да изтрия ли " + device + "?", 
+            "Изтриване", 
+            JOptionPane.YES_NO_OPTION, 
+            JOptionPane.QUESTION_MESSAGE
+        );
+        
+        if(shouldRemove != JOptionPane.YES_OPTION) return;
+        
+        try {
+            repo.delete(device);
+            loadFromDb();
+        } catch(SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Неуспешна заявка\n" + ex.getMessage(), "Грешка", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnRemoveActionPerformed
 
     /**
      * @param args the command line arguments
