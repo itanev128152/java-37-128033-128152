@@ -1,13 +1,41 @@
 package app;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
 
 public class DeviceForm extends javax.swing.JFrame {
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DeviceForm.class.getName());
+    
+    private final DeviceRepository repo;
+    private final MainForm owner;
+    private Device device;
+    private boolean isEdit = false; 
 
-    public DeviceForm() {
+    public DeviceForm(Connect db, MainForm owner, Device device) {
+        repo = new DeviceRepository(db);
+        this.owner = owner;
+        this.device = device;
+        
+        if (device != null) isEdit = true;
+        
         initComponents();
+        setLocationRelativeTo(owner);
+        
+        if (!isEdit) {
+            setTitle("Добавяне на устройство");
+            txtStatus.setText("Приета");
+            txtPrice.setText("0");
+        } else {
+            setTitle("Редакция на устройство");
+            
+            txtClient.setText(device.getCustomer());
+            txtName.setText(device.getName());
+            txtSerial.setText(device.getSerial());
+            txtProblem.setText(device.getProblem());
+            txtStatus.setText(device.getStatus());
+            txtPrice.setText(String.valueOf(device.getPrice()));
+        }
     }
 
     /**
@@ -84,6 +112,7 @@ public class DeviceForm extends javax.swing.JFrame {
         pnlFields.add(txtPrice);
 
         btnSave.setText("Запази");
+        btnSave.addActionListener(this::btnSaveActionPerformed);
         pnlButtons.add(btnSave);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -94,9 +123,7 @@ public class DeviceForm extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlFields, javax.swing.GroupLayout.PREFERRED_SIZE, 410, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(pnlButtons, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                    .addComponent(pnlButtons, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(14, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -112,13 +139,67 @@ public class DeviceForm extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        FlatDarkLaf.setup();
-        java.awt.EventQueue.invokeLater(() -> new DeviceForm().setVisible(true));
-    }
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        String customer = txtClient.getText().trim();
+        String name = txtName.getText().trim();
+        String serial = txtSerial.getText().trim();
+        String status = txtStatus.getText().trim();
+        String problem = txtProblem.getText().trim();
+
+        if (customer.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Клиент е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (name.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Продукт е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (status.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Статус е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (serial.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Сериен номер е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        double price;
+        
+        try {
+            price = Double.parseDouble(txtPrice.getText().trim());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Цената трябва да е число.", "Грешна цена", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (price < 0) {
+            JOptionPane.showMessageDialog(this, "Цената трябва да е валидно число.", "Грешна цена", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            if(!isEdit) {
+                repo.insert(new Device(customer, name, serial, problem, status, price));
+            } else {
+                repo.update(new Device(device.getId(), customer, name, serial, problem, status, price));
+            }
+            
+            owner.loadFromDb();
+            dispose();
+        } catch (SQLException ex) {
+            String message = ex.getMessage();
+            
+            if(message.contains("UNIQUE")) {
+                JOptionPane.showMessageDialog(this, "Вече има устройство с този сериен номер.", "Грешка", JOptionPane.WARNING_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this, "Неуспешна заявка\n" + message, "Грешка", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }//GEN-LAST:event_btnSaveActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSave;

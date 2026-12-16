@@ -14,6 +14,15 @@ public class Device {
         this.status = status;
         this.price = price;
     }
+    
+    public Device(String customer, String name, String serial, String problem, String status, double price) {
+        this.customer = customer;
+        this.name = name;
+        this.serial = serial;
+        this.problem = problem;
+        this.status = status;
+        this.price = price;
+    }
 
     public int getId() {
         return id;

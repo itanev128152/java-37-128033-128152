@@ -38,7 +38,7 @@ public class MainForm extends javax.swing.JFrame {
         loadFromDb();
     }
 
-    private void loadFromDb() {
+    public void loadFromDb() {
         try {
             devices = repo.getAll();
             show(devices);
@@ -71,9 +71,9 @@ public class MainForm extends javax.swing.JFrame {
         scrPnlDevices = new javax.swing.JScrollPane();
         tblDevices = new javax.swing.JTable();
         pnlButtons = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnAdd = new javax.swing.JButton();
+        btnEdit = new javax.swing.JButton();
+        btnRemove = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(800, 500));
@@ -109,14 +109,16 @@ public class MainForm extends javax.swing.JFrame {
 
         pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 10));
 
-        jButton1.setText("Добави");
-        pnlButtons.add(jButton1);
+        btnAdd.setText("Добави");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
+        pnlButtons.add(btnAdd);
 
-        jButton2.setText("Редактирай");
-        pnlButtons.add(jButton2);
+        btnEdit.setText("Редактирай");
+        btnEdit.addActionListener(this::btnEditActionPerformed);
+        pnlButtons.add(btnEdit);
 
-        jButton3.setText("Изтрий");
-        pnlButtons.add(jButton3);
+        btnRemove.setText("Изтрий");
+        pnlButtons.add(btnRemove);
 
         getContentPane().add(pnlButtons, java.awt.BorderLayout.PAGE_END);
 
@@ -126,6 +128,23 @@ public class MainForm extends javax.swing.JFrame {
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        new DeviceForm(db, this, null).setVisible(true);
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+        int row = tblDevices.getSelectedRow();
+        
+        if(row < 0) {
+            JOptionPane.showMessageDialog(this, "Маркирайте устройство.", "Грешна", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        Device device = devices.get(row);
+        
+        new DeviceForm(db, this, device).setVisible(true);
+    }//GEN-LAST:event_btnEditActionPerformed
 
     /**
      * @param args the command line arguments
@@ -156,10 +175,10 @@ public class MainForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnEdit;
+    private javax.swing.JButton btnRemove;
     private javax.swing.JButton btnSearch;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JLabel lblSearch;
     private javax.swing.JPanel pnlButtons;
     private javax.swing.JPanel pnlSearch;
