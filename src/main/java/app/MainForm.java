@@ -39,6 +39,7 @@ public class MainForm extends javax.swing.JFrame {
         btnAdd.setIcon(icon("add.png"));
         btnEdit.setIcon(icon("edit.png"));
         btnRemove.setIcon(icon("delete.png"));
+        btnExportCSV.setIcon(icon("export.png"));
         
         tblDevices.setModel(tableModel);
         tblDevices.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
@@ -115,7 +116,10 @@ public class MainForm extends javax.swing.JFrame {
         scrPnlDevices = new javax.swing.JScrollPane();
         tblDevices = new javax.swing.JTable();
         pnlButtons = new javax.swing.JPanel();
+        pnlButtonsLeft = new javax.swing.JPanel();
+        btnExportCSV = new javax.swing.JButton();
         lblClock = new javax.swing.JLabel();
+        pnlButtonsRight = new javax.swing.JPanel();
         btnAdd = new javax.swing.JButton();
         btnEdit = new javax.swing.JButton();
         btnRemove = new javax.swing.JButton();
@@ -154,25 +158,38 @@ public class MainForm extends javax.swing.JFrame {
 
         getContentPane().add(scrPnlDevices, java.awt.BorderLayout.CENTER);
 
-        pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 10));
+        pnlButtons.setLayout(new java.awt.GridLayout());
+
+        pnlButtonsLeft.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 10));
+
+        btnExportCSV.setText("Експорт в CSV");
+        btnExportCSV.setMargin(new java.awt.Insets(2, 8, 3, 14));
+        btnExportCSV.addActionListener(this::btnExportCSVActionPerformed);
+        pnlButtonsLeft.add(btnExportCSV);
 
         lblClock.setText("00.00.0000 | 00:00:00");
-        pnlButtons.add(lblClock);
+        pnlButtonsLeft.add(lblClock);
+
+        pnlButtons.add(pnlButtonsLeft);
+
+        pnlButtonsRight.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 10));
 
         btnAdd.setText("Добави");
         btnAdd.setMargin(new java.awt.Insets(2, 8, 3, 14));
         btnAdd.addActionListener(this::btnAddActionPerformed);
-        pnlButtons.add(btnAdd);
+        pnlButtonsRight.add(btnAdd);
 
         btnEdit.setText("Редактирай");
         btnEdit.setMargin(new java.awt.Insets(2, 8, 3, 14));
         btnEdit.addActionListener(this::btnEditActionPerformed);
-        pnlButtons.add(btnEdit);
+        pnlButtonsRight.add(btnEdit);
 
         btnRemove.setText("Изтрий");
         btnRemove.setMargin(new java.awt.Insets(2, 8, 3, 14));
         btnRemove.addActionListener(this::btnRemoveActionPerformed);
-        pnlButtons.add(btnRemove);
+        pnlButtonsRight.add(btnRemove);
+
+        pnlButtons.add(pnlButtonsRight);
 
         getContentPane().add(pnlButtons, java.awt.BorderLayout.PAGE_END);
 
@@ -229,6 +246,36 @@ public class MainForm extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnRemoveActionPerformed
 
+    private void btnExportCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportCSVActionPerformed
+        if (devices.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Няма устройства за експорт.", "Експорт в CSV", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        Path file = Path.of("devices.csv");
+        String search = txtSearch.getText().trim();
+        String devicesText = devices.size() == 1 ? "устройство" : "устройства";
+        String filteredText = devices.size() == 1 ? "филтрирано" : "филтрирани";
+        String info = search.isEmpty() ? "" : String.format(", %s по \"%s\",", filteredText, search);
+        String question = String.format("Експорт на %s %s%s в:\n%s", devices.size(), devicesText, info, file.toAbsolutePath());
+        
+        int answer = JOptionPane.showConfirmDialog(this, question, "Експорт в CSV", JOptionPane.YES_NO_OPTION);
+        if (answer != JOptionPane.YES_OPTION) return;
+        
+        String text = String.join(";", COLUMNS) + "\n";
+        
+        for (Device device : devices) {
+            text += device.getCSVProperties() + "\n";
+        }
+        
+        try {
+            Files.writeString(file, text);
+            JOptionPane.showMessageDialog(this, "Файлът е записан.", "Експорт в CSV", JOptionPane.INFORMATION_MESSAGE);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Грешка при запис\n" + ex.getMessage(), "Грешка", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnExportCSVActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -260,11 +307,14 @@ public class MainForm extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnEdit;
+    private javax.swing.JButton btnExportCSV;
     private javax.swing.JButton btnRemove;
     private javax.swing.JButton btnSearch;
     private javax.swing.JLabel lblClock;
     private javax.swing.JLabel lblSearch;
     private javax.swing.JPanel pnlButtons;
+    private javax.swing.JPanel pnlButtonsLeft;
+    private javax.swing.JPanel pnlButtonsRight;
     private javax.swing.JPanel pnlSearch;
     private javax.swing.JScrollPane scrPnlDevices;
     private javax.swing.JTable tblDevices;

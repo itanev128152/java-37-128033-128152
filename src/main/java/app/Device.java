@@ -60,4 +60,8 @@ public class Device {
     public Object[] getProperties() {
         return new Object[] {id, customer, name, serial, problem, status, price};
     }
+    
+    public String getCSVProperties() {
+        return id + ";" + customer + ";" + name + ";" + serial + ";" + problem + ";" + status + ";" + price;
+    }
 }
