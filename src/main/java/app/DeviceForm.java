@@ -1,6 +1,5 @@
 package app;
 
-import com.formdev.flatlaf.FlatDarkLaf;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import java.awt.Color;
@@ -81,7 +80,7 @@ public class DeviceForm extends javax.swing.JFrame {
         pnlFields.add(txtClient);
 
         lblName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lblName.setText("Продукт");
+        lblName.setText("Устройство");
         pnlFields.add(lblName);
 
         txtName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -164,7 +163,7 @@ public class DeviceForm extends javax.swing.JFrame {
         
         if (name.isEmpty()) {
             txtName.setBackground(Color.RED);
-            JOptionPane.showMessageDialog(this, "Продукт е задължителен.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Устройство е задължително.", "Липсват данни", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
@@ -192,7 +191,7 @@ public class DeviceForm extends javax.swing.JFrame {
         
         if (price < 0) {
             txtPrice.setBackground(Color.RED);
-            JOptionPane.showMessageDialog(this, "Цената трябва да е валидно число.", "Грешна цена", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Цената не може да е отрицателна.", "Грешна цена", JOptionPane.WARNING_MESSAGE);
             return;
         }
 

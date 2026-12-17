@@ -221,7 +221,7 @@ public class MainForm extends javax.swing.JFrame {
         int row = tblDevices.getSelectedRow();
         
         if(row < 0) {
-            JOptionPane.showMessageDialog(this, "Маркирайте устройство.", "Грешна", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Маркирайте устройство.", "Грешка", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
