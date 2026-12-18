@@ -7,7 +7,7 @@
 - Ивайло Танев, Фак.№ 128152, група 37
 
 ## Стартиране
-1. `git clone https://github.com/itanev128152/visual-java-coursework.git`
+1. `git clone https://github.com/itanev128152/java-37-128033-128152.git`
 1. Отворете папката в NetBeans (File -> Open Project).
 1. Десен бутон върху проекта → Clean and Build (Shift+F11). Maven изтегля FlatLaf и SQLite JDBC.
 1. Run -> Run Project (F6). Стартира се `app.MainForm`.
